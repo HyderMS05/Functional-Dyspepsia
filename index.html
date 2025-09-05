@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project FD | Research Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb; /* A professional blue */
+            --secondary-color: #14b8a6; /* A complementary teal */
+        }
+        body {
+            background-color: #111827; /* Dark blue-gray */
+            color: #d1d5db; /* Lighter gray for text */
+            font-family: 'Roboto', sans-serif;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.5); /* Semi-transparent darker card */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(55, 65, 81, 0.8); /* Subtle border */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .highlight-text {
+            color: var(--secondary-color);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 70%;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d4ed8;
+        }
+        /* Animation for cards */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header class="py-8 px-4 text-center">
+        <h1 class="font-poppins text-4xl md:text-6xl font-black uppercase tracking-widest text-white">Project Dyspepsia</h1>
+        <p class="text-lg text-gray-400 mt-2">Investigating Functional Dyspepsia in Pakistani Medical Students</p>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Key Findings Section -->
+        <section id="findings" class="mb-20">
+            <h2 class="font-poppins text-3xl md:text-4xl font-bold mb-8 section-title text-white">Key Research Findings</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Prevalence -->
+                <div class="glass-card p-6 rounded-lg fade-in-up">
+                    <h3 class="font-poppins text-xl font-bold mb-3 highlight-text" style="--secondary-color: #38bdf8;">Prevalence of FD</h3>
+                    <p class="text-6xl font-bold text-white">29.1%</p>
+                    <p class="text-gray-400 mt-2">Nearly one-third of the 392 medical students surveyed experience Functional Dyspepsia.</p>
+                </div>
+                <!-- Card 2: Primary Hypothesis -->
+                <div class="glass-card p-6 rounded-lg fade-in-up">
+                    <h3 class="font-poppins text-xl font-bold mb-3 highlight-text" style="--secondary-color: #38bdf8;">The Null Finding</h3>
+                    <p class="text-2xl font-bold text-white">No Direct Link to FD</p>
+                    <p class="text-gray-400 mt-2">Surprisingly, factors like diet, sleep quality, and burnout were not statistically associated with having FD in this cohort.</p>
+                </div>
+                <!-- Card 3: The Real Story -->
+                <div class="glass-card p-6 rounded-lg fade-in-up md:col-span-2 lg:col-span-1">
+                    <h3 class="font-poppins text-xl font-bold mb-3 highlight-text" style="--secondary-color: #38bdf8;">The "Real Story"</h3>
+                     <p class="text-2xl font-bold text-white">Lifestyle Drives Burnout</p>
+                    <p class="text-gray-400 mt-2">The most significant discovery was the strong correlation between lifestyle and academic burnout.</p>
+                </div>
+                <!-- Correlation Cards -->
+                <div class="glass-card p-6 rounded-lg fade-in-up">
+                    <h3 class="font-poppins text-lg font-bold mb-3 text-sky-400">Poor Sleep & Burnout</h3>
+                    <p class="text-4xl font-bold text-white">r = 0.350</p>
+                    <p class="text-gray-400 mt-2">A moderate positive correlation shows that as sleep quality worsens, academic burnout significantly increases.</p>
+                </div>
+                <div class="glass-card p-6 rounded-lg fade-in-up">
+                    <h3 class="font-poppins text-lg font-bold mb-3 text-sky-400">Healthy Diet & Burnout</h3>
+                    <p class="text-4xl font-bold text-white">r = -0.221</p>
+                    <p class="text-gray-400 mt-2">A significant negative correlation indicates a healthier diet is associated with lower levels of burnout.</p>
+                </div>
+                 <!-- Card 4: Demographics Chart -->
+                <div class="glass-card p-6 rounded-lg fade-in-up">
+                    <h3 class="font-poppins text-xl font-bold mb-4 highlight-text" style="--secondary-color: #38bdf8;">Participant Demographics</h3>
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manuscript Writing Guide Section -->
+        <section id="guide" class="mb-16">
+            <h2 class="font-poppins text-3xl md:text-4xl font-bold mb-8 section-title text-white">Manuscript Drafting Flow</h2>
+            <p class="text-gray-400 max-w-3xl mb-12">Follow this structured approach to draft the manuscript. Each section has a specific purpose to build a compelling scientific narrative.</p>
+
+            <div class="space-y-8 relative pl-10 before:absolute before:top-0 before:left-3 before:h-full before:w-1 before:bg-gray-700">
+                <!-- Step 1: Introduction -->
+                <div class="glass-card p-6 rounded-lg relative fade-in-up">
+                    <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full shadow-lg flex items-center justify-center font-bold text-white">1</div>
+                    <h3 class="font-poppins text-2xl font-bold text-white mb-3">Introduction (The "Why")</h3>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li><strong>Start Broad:</strong> Define Functional Dyspepsia (FD), its global impact, and why it's a problem.</li>
+                        <li><strong>Narrow Focus:</strong> Explain why medical students are a vulnerable population (stress, lifestyle).</li>
+                        <li><strong>Identify the Gap:</strong> Highlight the lack of research on this topic specifically in Pakistan.</li>
+                        <li><strong>State Your Aim:</strong> Clearly declare the purpose of your study based on that gap.</li>
+                    </ul>
+                </div>
+                 <!-- Step 2: Methods -->
+                <div class="glass-card p-6 rounded-lg relative fade-in-up">
+                    <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full shadow-lg flex items-center justify-center font-bold text-white">2</div>
+                    <h3 class="font-poppins text-2xl font-bold text-white mb-3">Methods (The "How")</h3>
+                     <p class="text-gray-400 mb-3">Be precise and replicable. Describe the study design, participant criteria, data collection tools (PSQI, MBI-SS, etc.), ethical approvals, and the statistical tests used.</p>
+                </div>
+                 <!-- Step 3: Results -->
+                <div class="glass-card p-6 rounded-lg relative fade-in-up">
+                    <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full shadow-lg flex items-center justify-center font-bold text-white">3</div>
+                    <h3 class="font-poppins text-2xl font-bold text-white mb-3">Results (The "What")</h3>
+                    <p class="text-gray-400">Present the data without interpretation. Use tables and figures to show participant demographics, the prevalence of FD, the non-significant findings, and finally the significant correlation results.</p>
+                </div>
+                <!-- Step 4: Discussion -->
+                <div class="glass-card p-6 rounded-lg relative fade-in-up">
+                    <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full shadow-lg flex items-center justify-center font-bold text-white">4</div>
+                    <h3 class="font-poppins text-2xl font-bold text-white mb-3">Discussion (The "So What?")</h3>
+                     <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li><strong>Interpret, Don't Repeat:</strong> Explain what your results mean. How does the 29.1% prevalence compare to other studies?</li>
+                        <li><strong>Address the Null Finding:</strong> Why was there no direct link to FD? Discuss potential reasons.</li>
+                        <li><strong>Highlight the "Real Story":</strong> Emphasize the importance of the sleep/diet link to burnout. This is your key contribution.</li>
+                        <li><strong>Acknowledge Limitations:</strong> Discuss weaknesses (e.g., cross-sectional design, self-reported data).</li>
+                        <li><strong>Suggest Future Directions:</strong> What research should come next? What are the practical implications?</li>
+                    </ul>
+                </div>
+                 <!-- Step 5: Conclusion -->
+                <div class="glass-card p-6 rounded-lg relative fade-in-up">
+                    <div class="absolute -left-10 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full shadow-lg flex items-center justify-center font-bold text-white">5</div>
+                    <h3 class="font-poppins text-2xl font-bold text-white mb-3">Conclusion (The Summary)</h3>
+                    <p class="text-gray-400">Provide a brief, powerful take-home message that summarizes the main findings and their importance without introducing new information.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="text-center py-10 border-t border-gray-800">
+        <p class="font-poppins text-lg text-white">A project by the research team</p>
+        <p class="text-blue-400 text-sm mt-2">Web Experience & Manuscript Guide by <strong class="font-bold">Mirza Shaheer Hyder</strong></p>
+        <p class="text-gray-500 text-xs mt-1">September 2025</p>
+    </footer>
+
+    <script>
+        // Gender Distribution Chart
+        const ctx = document.getElementById('genderChart').getContext('2d');
+        const genderChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Female', 'Male'],
+                datasets: [{
+                    label: 'Gender Distribution',
+                    data: [259, 133], // 66.1% Female, 33.9% Male
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.7)',  // Blue
+                        'rgba(16, 185, 129, 0.7)' // Teal
+                    ],
+                    borderColor: [
+                        '#3B82F6',
+                        '#10B981'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#d1d5db',
+                            font: {
+                                size: 14,
+                                family: "'Roboto', sans-serif"
+                            }
+                        }
+                    },
+                    title: {
+                        display: false
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+        
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-20px');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
+
